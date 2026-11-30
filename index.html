@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0d14">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
 <title>Device Simulator Pro</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -463,7 +460,7 @@ addEventListener("load",function(){setTimeout(fin,Math.max(0,1800-(Date.now()-t)
       <section class="pn">
         <div class="ph"><svg class="i"><use href="#i-monitor"/></svg><h3>Kontrol Tampilan</h3></div>
         <div class="kr"><label>Resolusi</label><div class="selw"><select id="res" class="sel"></select><svg class="i"><use href="#i-chev"/></svg></div></div>
-        <div id="customBox" style="display:none;flex-direction:column;gap:6px"><div class="row"><input type="number" id="cw" value="390"> <span class="fix">×</span> <input type="number" id="ch" value="844"></div><div class="row"><input type="text" id="cn" placeholder="Nama device (mis. HP Klien)"><button class="primary fix" id="cs">Simpan</button></div></div>
+        <div class="row" id="customBox" style="display:none"><input type="number" id="cw" value="390"> <span class="fix">×</span> <input type="number" id="ch" value="844"></div>
         <div class="kr"><label>Orientasi</label><div class="seg2"><button class="seg on" id="op"><svg class="i"><use href="#i-phone"/></svg>Portrait</button><button class="seg" id="ol"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M18 12h.01"/></svg>Landscape</button></div></div>
         <div class="kr"><label>Zoom</label><div class="zw"><div class="zt"><span id="zl">100%</span><button class="mini-b" id="zfit">Fit</button></div><input type="range" id="zr" min="20" max="150" step="5" value="100"></div></div>
         <select id="zoom" style="display:none"><option value="fit">Fit</option><option value="1">100%</option><option value="0.85">85%</option><option value="0.7">70%</option><option value="0.5">50%</option></select>
@@ -477,10 +474,6 @@ addEventListener("load",function(){setTimeout(fin,Math.max(0,1800-(Date.now()-t)
           <button class="qb" data-act="full"><svg class="i"><use href="#i-full"/></svg>Fullscreen</button>
           <button class="qb" id="touch"><svg class="i"><use href="#i-touch"/></svg>Sentuh</button>
           <button class="qb" id="kbd"><svg class="i"><use href="#i-kbd"/></svg>Keyboard</button>
-          <button class="qb" id="cmpBtn"><svg class="i"><use href="#i-phone"/></svg>Bandingkan</button>
-          <button class="qb" id="shotBtn"><svg class="i"><use href="#i-image"/></svg>Screenshot</button>
-          <button class="qb" id="shotFull"><svg class="i"><use href="#i-image"/></svg>Hal. penuh</button>
-          <button class="qb" id="recBtn"><svg class="i"><use href="#i-bolt"/></svg>Rekam</button>
           <button class="qb" id="safe"><svg class="i"><use href="#i-shield"/></svg>Safe area</button>
           <button class="qb" id="bezel"><svg class="i"><use href="#i-phone"/></svg>Bezel</button>
           <button class="qb" id="theme"></button>
@@ -519,12 +512,7 @@ const G = {
   ["15","iPhone 15 / 16 / 14 Pro",393,852,"island",3,59,34,59],
   ["15p","iPhone 15 Plus / 16 Plus",430,932,"island",3,59,34,59],
   ["17","iPhone 17 / 17 Pro / 16 Pro",402,874,"island",3,62,34,62],
-  ["17pm","iPhone 17 Pro Max / 16 Pro Max",440,956,"island",3,62,34,62],
-  ["x","iPhone X / XS / 11 Pro",375,812,"notch",3,44,34,44],
-  ["12m","iPhone 12 / 13 mini",375,812,"notch",3,50,34,50],
-  ["14p","iPhone 14 Plus / 13 Pro Max",428,926,"notch",3,47,34,47],
-  ["8p","iPhone 8 Plus",414,736,"se",3,20,0,0],
-  ["5s","iPhone SE (1st gen) / 5s",320,568,"se",2,20,0,0]
+  ["17pm","iPhone 17 Pro Max / 16 Pro Max",440,956,"island",3,62,34,62]
  ],
  "Android":[
   ["a16","Galaxy A06 / A15 / A16 / A17",411,892,"punch",2.625,32,24,0],
@@ -533,35 +521,11 @@ const G = {
   ["s26u","Galaxy S25 / S26 Ultra",412,891,"punch",3.5,32,24,0],
   ["and1","Android 1080p ≈ Redmi Note / Oppo / vivo",412,915,"punch",2.625,32,24,0],
   ["and2","Android HD+ ≈ Redmi A / Infinix / vivo Y",360,800,"punch",2,32,24,0],
-  ["taba9","Galaxy Tab A9+ ≈ (tablet)",800,1280,"tablet",1.5,24,24,0],
-  ["px7","Pixel 7 / 8",412,915,"punch",2.625,32,24,0],
-  ["px9","Pixel 9 / 9 Pro",412,923,"punch",2.625,32,24,0],
-  ["px9x","Pixel 9 Pro XL",448,998,"punch",2.625,32,24,0],
-  ["s23","Galaxy S23 / S22",360,780,"punch",3,32,24,0],
-  ["s20","Galaxy S20 / S21",360,800,"punch",3,32,24,0],
-  ["note20","Galaxy Note 20 Ultra",412,915,"punch",3.5,32,24,0],
-  ["a50","Galaxy A50 / A51 / A52",412,915,"punch",2.625,32,24,0],
-  ["m13","Xiaomi 13 / 14",393,873,"punch",2.75,32,24,0],
-  ["op12","OnePlus 12 / 11",412,919,"punch",3.5,32,24,0],
-  ["rn9","Redmi Note 9 / 10 / 11",393,851,"punch",2.75,32,24,0],
-  ["fold5f","Galaxy Z Fold 5 (tertutup)",344,882,"punch",2.6,32,24,0],
-  ["fold5o","Galaxy Z Fold 5 (terbuka)",673,841,"tablet",2.6,32,24,0],
-  ["flip5","Galaxy Z Flip 5",412,914,"punch",2.6,32,24,0],
-  ["gal5","Android lama 720p (360×640)",360,640,"se",2,24,0,0]
+  ["taba9","Galaxy Tab A9+ ≈ (tablet)",800,1280,"tablet",1.5,24,24,0]
  ],
  "Tablet":[
   ["ipm","iPad Mini 6/7",744,1133,"tablet",2,24,20,0],
-  ["ip10","iPad 10 / A16 / Air 11",820,1180,"tablet",2,24,20,0],
-  ["ipp11","iPad Pro 11",834,1194,"tablet",2,24,20,0],
-  ["ipp13","iPad Pro 12.9 / 13",1024,1366,"tablet",2,24,20,0],
-  ["ipa9","iPad 9 / 8 / 7",810,1080,"tablet",2,24,20,0],
-  ["ip4","iPad 4 / Air 1",768,1024,"tablet",2,20,0,0]
- ],
- "Desktop / Layar lebar":[
-  ["lap1","Laptop 1280 × 720",1280,720,"tablet",1,0,0,0],
-  ["lap2","Laptop 1366 × 768",1366,768,"tablet",1,0,0,0],
-  ["lap3","Laptop 1440 × 900",1440,900,"tablet",1,0,0,0],
-  ["fhd","Desktop Full HD 1920 × 1080",1920,1080,"tablet",1,0,0,0]
+  ["ip10","iPad 10 / A16 / Air 11",820,1180,"tablet",2,24,20,0]
  ],
  "Lain":[["custom","Custom (w × h)",390,844,"island",2,47,34,47]]
 };
@@ -584,8 +548,9 @@ const D={};
 $=id=>document.getElementById(id);
 $("dev").innerHTML=Object.entries(G).map(([g,l])=>`<optgroup label="${g}">`+l.map(a=>{D[a[0]]={g:g,n:a[1],w:a[2],h:a[3],t:a[4],dpr:a[5],sat:a[6],sab:a[7],sal:a[8]};return`<option value="${a[0]}">${a[1]}</option>`}).join("")+"</optgroup>").join("");
 
-const S={dev:"15",land:false,zoom:"fit",dark:false,safe:false,bezel:true,touch:true,mode:"app",kb:false,url:"index.html"};
+const S={dev:"15",land:false,zoom:"fit",dark:false,safe:true,bezel:true,touch:true,mode:"app",kb:false,url:"index.html"};
 try{Object.assign(S,JSON.parse(localStorage.getItem("simpro3")||"{}"))}catch(e){}
+if(S.safeV!==2){S.safe=true;S.safeV=2}
 if(!D[S.dev])S.dev="15";S.kb=false;
 let srcHtml=null,barHide=false;
 function setBars(){$("tb").classList.toggle("hide",barHide);$("bb").classList.toggle("hide",barHide)}
@@ -894,132 +859,5 @@ Z("dev").parentNode.addEventListener("click",window.openDM);
 Z("res").parentNode.addEventListener("click",window.openDM);
 })();
 </script>
-<style>
-#cmp{position:fixed;inset:0;background:#0e0e10;z-index:60;display:none;flex-direction:column}
-body.cmpo #cmp{display:flex}
-#cmp .ct{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #26262a;flex:none}
-#cmp .ct b{font-size:14px;flex:none}
-#cmpChips{display:flex;gap:6px;overflow-x:auto;flex:1;padding:2px;scrollbar-width:thin}
-#cmpChips button{flex:none;font-size:12px;padding:7px 10px;border-radius:999px}
-#cmpChips button.on{background:#0a84ff30;border-color:#0a84ff;color:#6cb4ff}
-#cmpRow{flex:1;min-height:0;display:flex;gap:18px;overflow:auto;padding:14px;align-items:flex-start}
-#cmpRow .cd{flex:none;display:flex;flex-direction:column;gap:6px;align-items:center}
-#cmpRow .cd small{font-size:11px;color:#9a9aa0;text-align:center;max-width:260px}
-#cmpRow .cb{position:relative;border:6px solid #222224;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #444}
-#cmpRow iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0}
-</style>
-<div id="cmp"><div class="ct"><b>Bandingkan</b><div id="cmpChips"></div><button id="cmpX" class="primary">Tutup</button></div><div id="cmpRow"></div></div>
-<script>
-(function(){
-const Z=id=>document.getElementById(id);
-const CK="simcust";
-function addDev(k,name,w,h){
- if(!G["Tersimpan"])G["Tersimpan"]=[];
- const a=[k,name,w,h,"island",2,47,34,47];G["Tersimpan"].push(a);
- D[k]={g:"Tersimpan",n:name,w:w,h:h,t:"island",dpr:2,sat:47,sab:34,sal:47};
- const o=document.createElement("option");o.value=k;o.textContent=name;Z("dev").appendChild(o);
- const r=document.createElement("option");r.value=k;r.textContent=w*2+" × "+h*2+" · "+name;Z("res").appendChild(r);
-}
-let saved=[];try{saved=JSON.parse(localStorage.getItem(CK)||"[]")}catch(e){}
-saved.forEach(s=>addDev(s.k,s.n,s.w,s.h));
-Z("cs").onclick=()=>{
- const n=(Z("cn").value||"").trim(),w=+Z("cw").value,h=+Z("ch").value;
- if(!n||!w||!h)return toast("Isi nama dan ukuran dulu.");
- const k="u"+Date.now();saved.push({k,n,w,h});
- try{localStorage.setItem(CK,JSON.stringify(saved))}catch(e){}
- addDev(k,n,w,h);Z("cn").value="";
- Z("dev").value=k;Z("dev").dispatchEvent(new Event("change"));
- toast("Tersimpan: "+n);
-};
-// ===== Bandingkan banyak device =====
-let sel=[];try{sel=JSON.parse(localStorage.getItem("simcmp")||"[]")}catch(e){}
-sel=sel.filter(k=>D[k]&&k!=="custom");
-function chips(){
- Z("cmpChips").innerHTML=Object.keys(D).filter(k=>k!=="custom").map(k=>'<button data-k="'+k+'" class="'+(sel.includes(k)?"on":"")+'">'+D[k].n+'</button>').join("");
-}
-function draw(){
- const row=Z("cmpRow");row.innerHTML="";
- const avail=Math.max(200,row.clientHeight-70);
- const u=(typeof srcHtml!=="undefined"&&srcHtml!==null)?null:resolveUrl(Z("url").value);
- sel.forEach(k=>{
-  const d=D[k],w=d.w,h=d.h,z=Math.min(1,avail/h);
-  const c=document.createElement("div");c.className="cd";
-  const b=document.createElement("div");b.className="cb";b.style.width=w*z+"px";b.style.height=h*z+"px";
-  const f=document.createElement("iframe");f.style.width=w+"px";f.style.height=h+"px";f.style.transform="scale("+z+")";
-  if(u)f.src=u;else f.srcdoc=srcHtml||"";
-  b.appendChild(f);
-  const s=document.createElement("small");s.textContent=d.n+" · "+w+"×"+h+" · "+Math.round(z*100)+"%";
-  c.appendChild(b);c.appendChild(s);row.appendChild(c);
- });
- if(!sel.length)row.innerHTML='<div style="margin:auto;color:#8a8a90;font-size:13px">Pilih device di atas (bisa lebih dari satu).</div>';
-}
-Z("cmpChips").addEventListener("click",e=>{
- const b=e.target.closest("button[data-k]");if(!b)return;
- const k=b.dataset.k,i=sel.indexOf(k);
- if(i>=0)sel.splice(i,1);else{if(sel.length>=4){toast("Maksimal 4 device.");return}sel.push(k)}
- try{localStorage.setItem("simcmp",JSON.stringify(sel))}catch(e){}
- chips();draw();
-});
-Z("cmpBtn").onclick=()=>{
- document.body.classList.remove("open");
- if(!sel.length)sel=[S.dev!=="custom"?S.dev:"15","s26","ipm"].filter((v,i,a)=>D[v]&&a.indexOf(v)===i);
- document.body.classList.add("cmpo");chips();draw();
-};
-Z("cmpX").onclick=()=>{document.body.classList.remove("cmpo");Z("cmpRow").innerHTML=""};
-addEventListener("resize",()=>{if(document.body.classList.contains("cmpo"))draw()});
-})();
-</script>
-<script>
-(function(){
-const Z=id=>document.getElementById(id);
-function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function snap(full){
- return new Promise((res,rej)=>{
-  const f=Z("app"),doc=f.contentDocument,w=f.contentWindow;
-  if(!doc||!doc.documentElement)return rej(new Error("Belum ada halaman dimuat."));
-  const W=Math.round(parseFloat(f.style.width)||f.clientWidth),Hv=Math.round(parseFloat(f.style.height)||f.clientHeight);
-  const H=full?Math.max(Hv,doc.documentElement.scrollHeight):Hv;
-  const sy=full?0:(w.scrollY||0),sx=full?0:(w.scrollX||0);
-  const cl=doc.documentElement.cloneNode(true);
-  cl.querySelectorAll("script,iframe,video,canvas").forEach(e=>e.remove());
-  cl.style.cssText+=";width:"+W+"px;height:"+H+"px;overflow:hidden;transform:translate("+(-sx)+"px,"+(-sy)+"px)";
-  const x=new XMLSerializer().serializeToString(cl);
-  const sc=Math.min(2,(D[S.dev]&&D[S.dev].dpr)||1);
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject width="100%" height="100%">'+x+'</foreignObject></svg>';
-  const img=new Image();
-  img.onload=()=>{const c=document.createElement("canvas");c.width=W*sc;c.height=H*sc;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.scale(sc,sc);g.drawImage(img,0,0);res(c)};
-  img.onerror=()=>rej(new Error("Gagal render halaman."));
-  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
- });
-}
-async function shot(full){
- try{
-  const c=await snap(full);
-  c.toBlob(b=>{if(!b)return toast("Gagal bikin gambar (halaman beda domain / diblokir browser).",4000);dl(b,"screenshot-"+S.dev+(full?"-penuh":"")+".png");toast("Screenshot tersimpan.")},"image/png");
- }catch(e){toast(e.message+" Halaman dari domain lain tidak bisa di-capture.",4500)}
-}
-Z("shotBtn").onclick=()=>shot(false);
-Z("shotFull").onclick=()=>shot(true);
-let rec=null;
-Z("recBtn").onclick=async()=>{
- if(rec){rec.stop();return}
- if(!window.MediaRecorder)return toast("Browser ini tidak mendukung rekam.",3500);
- try{
-  let c=await snap(false);
-  const cv=document.createElement("canvas");cv.width=c.width;cv.height=c.height;
-  const g=cv.getContext("2d"),st=cv.captureStream(5),chunks=[];
-  g.drawImage(c,0,0);
-  const mr=new MediaRecorder(st,{mimeType:MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm"});
-  mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  let on=true;
-  mr.onstop=()=>{on=false;rec=null;Z("recBtn").classList.remove("on");Z("recBtn").lastChild.textContent="Rekam";dl(new Blob(chunks,{type:"video/webm"}),"rekaman-"+S.dev+".webm");toast("Rekaman tersimpan (.webm).")};
-  rec=mr;mr.start();Z("recBtn").classList.add("on");Z("recBtn").lastChild.textContent="Stop";
-  document.body.classList.remove("open");toast("Merekam... tekan Stop di pengaturan untuk selesai.",3000);
-  (async function loop(){while(on){try{const n=await snap(false);if(n.width===cv.width&&n.height===cv.height)g.drawImage(n,0,0)}catch(e){}await new Promise(r=>setTimeout(r,200))}})();
- }catch(e){toast(e.message,4000)}
-};
-})();
-</script>
-<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
